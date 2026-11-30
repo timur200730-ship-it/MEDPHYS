@@ -842,3 +842,34 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .energy-medical{margin-top:12px;padding:12px;border-radius:10px;background:rgba(223,182,107,.07)}.energy-medical b{color:var(--gold);font-size:13px}
 .energy-medical p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
 @media(max-width:600px){.energy-scene{padding:9px}.energy-summary{gap:6px}.energy-summary>div{padding:9px}.energy-summary strong{font-size:15px}.energy-diagram{padding:3px}}
+
+
+/* MEDPHYS · mobile layout safeguard: prevent empty reserved space */
+@media (max-width: 700px) {
+  #page-lab .lab-layout {
+    min-height: 0;
+    height: auto;
+    align-items: start;
+    grid-auto-rows: max-content;
+  }
+  #page-lab .lab-visual,
+  #page-lab .lab-controls {
+    min-height: 0;
+    height: auto;
+    align-self: start;
+  }
+  #page-lab .lab-visual > .hidden,
+  #page-lab .lab-controls > .hidden,
+  #page-lab .lab-visual .hidden,
+  #page-lab .lab-controls .hidden {
+    display: none !important;
+  }
+  #page-lab .centrifuge-scene,
+  #page-lab .motion-scene,
+  #page-lab .flow-scene,
+  #page-lab .dynamics-scene,
+  #page-lab .momentum-scene,
+  #page-lab .energy-scene {
+    min-height: 0;
+  }
+}
