@@ -10,7 +10,8 @@ const topics=[
 ["Основы термодинамики","Раздел 2 · Молекулярная физика и термодинамика · Тема 2.2 · 4 академических часа."],
 ["Практическое занятие № 4","Решение задач на расчёт количества теплоты и составление уравнения теплового баланса · 2 академических часа."],
 ["Агрегатные состояния вещества и фазовые переходы","Раздел 2 · Молекулярная физика и термодинамика · Тема 2.3 · 2 академических часа."],
-["Контрольная работа № 1","Контроль по разделу 2 · 2 академических часа."]
+["Контрольная работа № 1","Контроль по разделу 2 · 2 академических часа."],
+["Электрическое поле","Раздел 3 · Электродинамика · Тема 3.1 · 2 академических часа."]
 ];
 const terms=[
 ["Ускорение","Векторная физическая величина, характеризующая быстроту изменения скорости тела."],
@@ -28,7 +29,7 @@ const terms=[
 ["Сила трения","Сила, препятствующая относительному движению соприкасающихся поверхностей."],
 ["Невесомость","Состояние, при котором вес тела равен нулю, то есть тело не действует на опору или подвес."]
 ];
-const pages={overview:"Обзор",program:"Учебная программа","lesson-physics":"Физика — наука о природе","lesson-kinematics":"Основы кинематики","lesson-dynamics":"Основы динамики","practice-kinematics":"Практическое занятие № 1","practice-dynamics":"Практическое занятие № 2","lesson-conservation":"Законы сохранения","lesson-molecular":"Основы молекулярно-кинетической теории","control-molecular":"Контрольная работа № 1","practice-gas-laws":"Практическое занятие № 3",lab:"Виртуальная лаборатория",practice:"Практикум",glossary:"Словарь терминов"};
+const pages={overview:"Обзор",program:"Учебная программа","lesson-physics":"Физика — наука о природе","lesson-kinematics":"Основы кинематики","lesson-dynamics":"Основы динамики","practice-kinematics":"Практическое занятие № 1","practice-dynamics":"Практическое занятие № 2","lesson-conservation":"Законы сохранения","lesson-molecular":"Основы молекулярно-кинетической теории","control-molecular":"Контрольная работа № 1","lesson-electric-field":"Электрическое поле","practice-gas-laws":"Практическое занятие № 3",lab:"Виртуальная лаборатория",practice:"Практикум",glossary:"Словарь терминов"};
 const $=id=>document.getElementById(id);
 
 const themeButton=$("themeToggle");
@@ -63,7 +64,8 @@ const courseSequence=[
   ["lesson-thermo","Основы термодинамики"],
   ["practice-heat","Практическое занятие № 4"],
   ["lesson-phase","Агрегатные состояния вещества и фазовые переходы"],
-  ["control-molecular","Контрольная работа № 1"]
+  ["control-molecular","Контрольная работа № 1"],
+  ["lesson-electric-field","Электрическое поле"]
 ];
 function renderCourseNavigation(name){
   const index=courseSequence.findIndex(item=>item[0]===name);
@@ -88,10 +90,11 @@ function renderTopics(){
     {title:"Раздел 1 · Механика · 18 академических часов",items:[
       {i:1,num:"1.1"},{i:3,num:"ПЗ 1"},{i:2,num:"1.2"},{i:4,num:"ПЗ 2"},{i:5,num:"1.3"}
     ]},
-    {title:"Раздел 2 · Молекулярная физика и термодинамика · 16 академических часов",items:[{i:6,num:"2.1"},{i:7,num:"ПЗ 3"},{i:8,num:"2.2"},{i:9,num:"ПЗ 4"},{i:10,num:"2.3"},{i:11,num:"КР 1"}]}
+    {title:"Раздел 2 · Молекулярная физика и термодинамика · 16 академических часов",items:[{i:6,num:"2.1"},{i:7,num:"ПЗ 3"},{i:8,num:"2.2"},{i:9,num:"ПЗ 4"},{i:10,num:"2.3"},{i:11,num:"КР 1"}]},
+    {title:"Раздел 3 · Электродинамика · 20 академических часов",items:[{i:12,num:"3.1"}]}
   ];
-  const routes={0:"lesson-physics",1:"lesson-kinematics",2:"lesson-dynamics",3:"practice-kinematics",4:"practice-dynamics",5:"lesson-conservation",6:"lesson-molecular",7:"practice-gas-laws",8:"lesson-thermo",9:"practice-heat",10:"lesson-phase",11:"control-molecular"};
-  const hours={0:"2 академических часа",1:"6 академических часов",2:"6 академических часов",3:"2 академических часа",4:"2 академических часа",5:"2 академических часа",6:"4 академических часа",7:"2 академических часа",8:"4 академических часа",9:"2 академических часа",10:"2 академических часа",11:"2 академических часа"};
+  const routes={0:"lesson-physics",1:"lesson-kinematics",2:"lesson-dynamics",3:"practice-kinematics",4:"practice-dynamics",5:"lesson-conservation",6:"lesson-molecular",7:"practice-gas-laws",8:"lesson-thermo",9:"practice-heat",10:"lesson-phase",11:"control-molecular",12:"lesson-electric-field"};
+  const hours={0:"2 академических часа",1:"6 академических часов",2:"6 академических часов",3:"2 академических часа",4:"2 академических часа",5:"2 академических часа",6:"4 академических часа",7:"2 академических часа",8:"4 академических часа",9:"2 академических часа",10:"2 академических часа",11:"2 академических часа",12:"2 академических часа"};
   $("topicList").innerHTML=groups.map(g=>`<section class="program-group"><h2>${g.title}</h2><div class="program-group-items">${g.items.map(item=>{
     const i=item.i,t=topics[i];
     return `<article class="topic ${done.includes(i)?"done":""}"><div class="topic-num">${item.num}</div><div class="topic-info"><h3>${t[0]}</h3><p>${t[1]}</p><small class="topic-hours">${hours[i]} · Материал открыт</small></div><button data-topic="${i}">Открыть →</button></article>`;
@@ -615,6 +618,7 @@ $("kinCheck").addEventListener("click",()=>{const answers={kinq1:"1",kinq2:"1",k
 $("dynCheck").addEventListener("click",()=>{const ans={dynq1:"b",dynq2:"a",dynq3:"b",dynq4:"a"};let score=0,n=0;for(const [q,v] of Object.entries(ans)){const x=document.querySelector(`input[name="${q}"]:checked`);if(x){n++;if(x.value===v)score++;}}const box=$("dynFeedback");if(n<4){box.textContent="Ответь на все четыре вопроса.";return;}box.textContent=`Результат: ${score} из 4. `+(score===4?"Отлично! Основные законы динамики усвоены.":"Повтори соответствующий раздел и попробуй ещё раз.");if(score===4){const d=getDone();if(!d.includes(2))setDone([...d,2]);}});
 
 $("gasPracticeCheck").addEventListener("click",()=>{const answers={gpq1:"b",gpq2:"a",gpq3:"a"};let score=0,n=0;for(const [q,a] of Object.entries(answers)){const x=document.querySelector(`input[name="${q}"]:checked`);if(x){n++;if(x.value===a)score++;}}const box=$("gasPracticeFeedback");if(n<3){box.textContent="Ответь на все три вопроса.";return;}box.textContent=`Результат: ${score} из 3. `+(score===3?"Отлично! Газовые законы усвоены.":"Повтори формулы изопроцессов и попробуй ещё раз.");});
+$("electricFieldCheck").addEventListener("click",()=>{const answers={efq1:"b",efq2:"b",efq3:"a",efq4:"a",efq5:"a"};let score=0,n=0;for(const [q,a] of Object.entries(answers)){const x=document.querySelector(`input[name="${q}"]:checked`);if(x){n++;if(x.value===a)score++;}}const box=$("electricFieldFeedback");if(n<5){box.textContent="Ответь на все пять вопросов.";return;}box.textContent=`Результат: ${score} из 5. `+(score===5?"Отлично! Тема «Электрическое поле» усвоена.":"Повтори материал и попробуй ещё раз.");if(score===5){const d=getDone();if(!d.includes(12))setDone([...d,12]);}});
 $("phaseCheck").addEventListener("click",()=>{const answers={phq1:"b",phq2:"a",phq3:"a",phq4:"a"};let score=0,n=0;for(const [q,a] of Object.entries(answers)){const x=document.querySelector(`input[name="${q}"]:checked`);if(x){n++;if(x.value===a)score++;}}const box=$("phaseFeedback");if(n<4){box.textContent="Ответь на все четыре вопроса.";return;}box.textContent=`Результат: ${score} из 4. `+(score===4?"Отлично!":"Повтори материал и попробуй ещё раз.");if(score===4){const d=getDone();if(!d.includes(10))setDone([...d,10]);}});
 $("heatPracticeCheck").addEventListener("click",()=>{const answers={hpq1:"a",hpq2:"a",hpq3:"a"};let score=0,n=0;for(const [q,a] of Object.entries(answers)){const x=document.querySelector(`input[name="${q}"]:checked`);if(x){n++;if(x.value===a)score++;}}const box=$("heatPracticeFeedback");if(n<3){box.textContent="Ответь на все три вопроса.";return;}box.textContent=`Результат: ${score} из 3. `+(score===3?"Отлично! Практическое занятие освоено.":"Повтори материал и попробуй ещё раз.");if(score===3){const d=getDone();if(!d.includes(9))setDone([...d,9]);}});
 $("thermoCheck").addEventListener("click",()=>{const answers={thq1:"b",thq2:"a",thq3:"b",thq4:"a"};let score=0,n=0;for(const [q,a] of Object.entries(answers)){const x=document.querySelector(`input[name="${q}"]:checked`);if(x){n++;if(x.value===a)score++;}}const box=$("thermoFeedback");if(n<4){box.textContent="Ответь на все четыре вопроса.";return;}box.textContent=`Результат: ${score} из 4. `+(score===4?"Отлично! Основы термодинамики усвоены.":"Повтори материал и попробуй ещё раз.");if(score===4){const d=getDone();if(!d.includes(8))setDone([...d,8]);}});
