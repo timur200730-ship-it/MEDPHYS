@@ -842,3 +842,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .energy-medical{margin-top:12px;padding:12px;border-radius:10px;background:rgba(223,182,107,.07)}.energy-medical b{color:var(--gold);font-size:13px}
 .energy-medical p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
 @media(max-width:600px){.energy-scene{padding:9px}.energy-summary{gap:6px}.energy-summary>div{padding:9px}.energy-summary strong{font-size:15px}.energy-diagram{padding:3px}}
+
+/* Keep only the selected screen visible; prevents preceding lab content leaking into lessons */
+section.page:not(.active) { display: none !important; }
+section.page.active { display: block !important; }
