@@ -826,3 +826,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .momentum-note{margin:12px 0 2px;color:var(--muted);font-size:11px;line-height:1.6}
 .momentum-type-btn,.momentum-stage{touch-action:pan-y}
 @media(max-width:600px){.momentum-scene{padding:8px}.momentum-stage svg{max-height:none}.momentum-results{gap:6px}.momentum-results>div{padding:9px}.momentum-results strong{font-size:14px}.momentum-type-btn{font-size:11px;padding:10px 5px}}
+
+/* MEDPHYS v55 · work, power and mechanical energy laboratory */
+.energy-scene{width:100%;min-width:0;margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.energy-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.energy-summary>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px}
+.energy-summary span,.energy-bars span{font-size:11px;line-height:1.4;color:var(--muted)}
+.energy-summary strong{font-size:18px;color:var(--teal);overflow-wrap:anywhere}
+.energy-diagram{margin:14px 0;padding:8px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.energy-diagram svg{display:block;width:100%;height:auto}
+.energy-bars{display:grid;gap:12px;margin:14px 0}.energy-bars>div{display:grid;gap:6px}
+.energy-bars i{display:block;height:12px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden}
+.energy-bars b{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#62bfae,#dfb66b);transition:width .2s}
+.energy-conclusion{padding:12px;border-left:3px solid var(--teal);background:rgba(98,191,174,.08);font-size:12px;line-height:1.65}
+.energy-medical{margin-top:12px;padding:12px;border-radius:10px;background:rgba(223,182,107,.07)}.energy-medical b{color:var(--gold);font-size:13px}
+.energy-medical p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:600px){.energy-scene{padding:9px}.energy-summary{gap:6px}.energy-summary>div{padding:9px}.energy-summary strong{font-size:15px}.energy-diagram{padding:3px}}
