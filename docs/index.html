@@ -7,7 +7,7 @@
   <meta name="description" content="MEDPHYS — интерактивная образовательная платформа: физика в медицине.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=24">
+  <link rel="stylesheet" href="./styles.css?v=25">
   <title>MEDPHYS — физика в медицине</title>
 </head>
 <body>
@@ -456,7 +456,7 @@
 
       <section class="page" id="page-lab">
         <div class="page-heading"><div class="eyebrow">ИНТЕРАКТИВНЫЕ ЭКСПЕРИМЕНТЫ</div><h1>Виртуальная лаборатория</h1><p>Изменяй параметры модели, наблюдай за результатом и связывай физические законы с медицинским оборудованием.</p></div>
-        <div class="lab-tabs"><button class="lab-tab active" data-lab="centrifuge">Медицинская центрифуга</button><button class="lab-tab" data-lab="motion">Равномерное движение</button><button class="lab-tab" data-lab="flow">Гидродинамика: кровоток</button><button class="lab-tab" data-lab="dynamics">Второй закон Ньютона</button><button class="lab-tab" data-lab="momentum">Импульс и столкновения</button></div>
+        <div class="lab-tabs"><button class="lab-tab active" data-lab="centrifuge">Медицинская центрифуга</button><button class="lab-tab" data-lab="motion">Равномерное движение</button><button class="lab-tab" data-lab="flow">Гидродинамика: кровоток</button><button class="lab-tab" data-lab="dynamics">Второй закон Ньютона</button><button class="lab-tab" data-lab="momentum">Импульс и столкновения</button><button class="lab-tab" data-lab="energy">Работа и энергия</button></div>
         <div class="lab-layout">
           <div class="lab-visual card">
             <div class="lab-top"><span class="live-tag"><i></i> МОДЕЛЬ В РЕАЛЬНОМ ВРЕМЕНИ</span><span class="muted" id="labMode">ЭКСПЕРИМЕНТ 01</span></div>
@@ -500,7 +500,13 @@
  <div class="newton-conclusion" id="momentumConclusion">Импульс замкнутой системы сохраняется: суммарный импульс до и после столкновения одинаков.</div>
  <div class="newton-medical"><div class="eyebrow">ФИЗИКА В МЕДИЦИНЕ</div><b>Передача импульса при столкновении</b><p>Модель помогает понять, почему при столкновении важны масса и скорость движущегося объекта. В медицинском контексте это основа для обсуждения травм при падениях и столкновениях, но расчёт не является оценкой индивидуального риска травмы.</p></div>
  <p class="momentum-note">Одномерная модель. Упругое столкновение сохраняет и импульс, и кинетическую энергию. При абсолютно неупругом столкновении тела после контакта движутся вместе: импульс сохраняется, но часть кинетической энергии переходит в другие формы. Внешними силами пренебрегаем.</p>
-</div>\n<div class="dynamics-scene hidden" id="dynamicsScene">
+</div>\n<div class="energy-scene hidden" id="energyScene">
+ <div class="energy-summary"><div><span>Работа силы</span><strong id="energyWork">—</strong></div><div><span>Мощность</span><strong id="energyPower">—</strong></div><div><span>Кинетическая энергия</span><strong id="energyKinetic">—</strong></div><div><span>Потенциальная энергия</span><strong id="energyPotential">—</strong></div></div>
+ <div class="energy-diagram"><svg viewBox="0 0 640 250" role="img" aria-label="Схема работы силы и механической энергии"><line x1="45" y1="190" x2="595" y2="190" stroke="#789196" stroke-width="4"/><rect x="110" y="132" width="78" height="58" rx="10" fill="#62bfae" stroke="#d5eee7" stroke-width="2"/><path id="energyForceArrow" d="M188 160 H330 M315 147 L333 160 L315 173" fill="none" stroke="#dfb66b" stroke-width="6" stroke-linecap="round"/><path d="M110 210 H510 M495 198 L512 210 L495 222" fill="none" stroke="#62bfae" stroke-width="3"/><text x="150" y="166" text-anchor="middle" fill="#20323a" font-size="17" font-weight="700">m</text><text x="260" y="145" fill="#dfb66b" font-size="15" font-weight="700">F</text><text x="310" y="238" text-anchor="middle" fill="#a9c0c1" font-size="13">Направление перемещения</text><text x="320" y="32" text-anchor="middle" fill="#a9c0c1" font-size="16">Работа зависит от силы, пути и угла между ними</text><text id="energyAngleSvg" x="225" y="183" fill="#d87578" font-size="13">α = 0°</text></svg></div>
+ <div class="energy-bars"><div><span>Кинетическая энергия</span><i><b id="energyKineticBar"></b></i></div><div><span>Потенциальная энергия</span><i><b id="energyPotentialBar"></b></i></div></div>
+ <p class="energy-conclusion" id="energyConclusion" aria-live="polite"></p><div class="energy-medical"><b>Физика в медицине</b><p>Подъём и перемещение оборудования или каталки требуют совершения механической работы. Мощность характеризует темп выполнения работы. Это физическая модель, а не расчёт безопасной нагрузки для персонала или пациента.</p></div>
+ <p class="momentum-note">Формулы: A = Fs cos α; P = A/t; Eк = mv²/2; Eп = mgh. В расчёте потенциальной энергии принято g = 9,81 м/с², уровень отсчёта высоты выбран условно.</p>
+</div><div class="dynamics-scene hidden" id="dynamicsScene">
               <svg viewBox="0 0 680 250" role="img" aria-label="Модель тележки под действием силы тяги и силы трения">
                 <line x1="45" y1="194" x2="635" y2="194" stroke="#9bbfc0" stroke-width="5"/>
                 <rect x="205" y="112" width="190" height="68" rx="12" fill="#dce8e3" stroke="#62bfae" stroke-width="3"/>
@@ -651,7 +657,15 @@
  <label class="range-label"><span>Начальная скорость тела 2</span><b><output id="momentumU2Out">−1</output> м/с</b></label>
  <input id="momentumU2" type="range" min="-5" max="5" step="0.5" value="-1">
  <div class="range-ends"><span>Движение влево: −5 м/с</span><span>Вправо: +5 м/с</span></div>
-</div>\n<div id="dynamicsControls" class="hidden">
+</div>\n<div id="energyControls" class="hidden">
+ <label class="range-label"><span>Сила</span><b><output id="energyForceOut">40</output> Н</b></label><input id="energyForce" type="range" min="0" max="100" step="5" value="40">
+ <label class="range-label"><span>Перемещение</span><b><output id="energyDistanceOut">5</output> м</b></label><input id="energyDistance" type="range" min="0" max="20" step="0.5" value="5">
+ <label class="range-label"><span>Угол между силой и перемещением</span><b><output id="energyAngleOut">0</output>°</b></label><input id="energyAngle" type="range" min="0" max="180" step="5" value="0">
+ <label class="range-label"><span>Время выполнения работы</span><b><output id="energyTimeOut">4</output> с</b></label><input id="energyTime" type="range" min="1" max="20" step="1" value="4">
+ <label class="range-label"><span>Масса тела</span><b><output id="energyMassOut">10</output> кг</b></label><input id="energyMass" type="range" min="1" max="50" step="1" value="10">
+ <label class="range-label"><span>Скорость тела</span><b><output id="energySpeedOut">3</output> м/с</b></label><input id="energySpeed" type="range" min="0" max="12" step="0.5" value="3">
+ <label class="range-label"><span>Высота</span><b><output id="energyHeightOut">2</output> м</b></label><input id="energyHeight" type="range" min="0" max="10" step="0.5" value="2">
+</div><div id="dynamicsControls" class="hidden">
               <label class="range-label"><span>Масса тележки</span><b><output id="dynMassOut">20</output> кг</b></label>
               <input id="dynMass" type="range" min="5" max="100" step="1" value="20">
               <div class="range-ends"><span>5 кг</span><span>100 кг</span></div>
@@ -2423,6 +2437,6 @@
       </footer>
     </main>
   </div>
-  <script src="./app.js?v=19"></script>
+  <script src="./app.js?v=20"></script>
 </body>
 </html>
