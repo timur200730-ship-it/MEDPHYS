@@ -335,6 +335,22 @@ function setMomentumArrow(id,x,y,v,color){
  path.setAttribute("d",`M${base} ${y} H${end} M${head} ${y-11} L${end} ${y} L${head} ${y+11}`);
  path.style.opacity="1";path.setAttribute("stroke",color);
 }
+function calcEnergyLab(){
+ const F=Number($("energyForce").value),s=Number($("energyDistance").value),angle=Number($("energyAngle").value),time=Number($("energyTime").value),m=Number($("energyMass").value),v=Number($("energySpeed").value),h=Number($("energyHeight").value);
+ const work=F*s*Math.cos(angle*Math.PI/180),power=work/time,kinetic=.5*m*v*v,potential=m*9.81*h;
+ const fmt=n=>Number(n).toLocaleString("ru-RU",{maximumFractionDigits:2});
+ [["energyForceOut",F],["energyDistanceOut",s],["energyAngleOut",angle],["energyTimeOut",time],["energyMassOut",m],["energySpeedOut",v],["energyHeightOut",h]].forEach(([id,val])=>$(id).textContent=fmt(val));
+ $("energyWork").textContent=fmt(work)+" Дж";$("energyPower").textContent=fmt(power)+" Вт";$("energyKinetic").textContent=fmt(kinetic)+" Дж";$("energyPotential").textContent=fmt(potential)+" Дж";
+ $("energyAngleSvg").textContent="α = "+angle+"°";
+ const max=Math.max(kinetic,potential,1);$("energyKineticBar").style.width=(kinetic/max*100)+"%";$("energyPotentialBar").style.width=(potential/max*100)+"%";
+ const direction=work>0?"положительную":work<0?"отрицательную":"нулевую";
+ $("energyConclusion").textContent="Сила совершает "+direction+" работу: A = Fs cos α = "+fmt(work)+" Дж. При увеличении времени выполнения той же работы мощность уменьшается. Кинетическая энергия зависит от квадрата скорости, потенциальная — от массы и высоты.";
+ const len=55+F*1.25,rad=angle*Math.PI/180,dx=Math.cos(rad)*len,dy=-Math.sin(rad)*len,sx=Math.sign(dx||1),sy=Math.sign(dy||1);
+ $("energyForceArrow").setAttribute("d","M188 160 l"+dx+" "+dy+" m"+(-sx*14)+" "+(-sy*10)+" l"+(sx*14)+" "+(sy*10)+" l"+(-sx*14)+" "+(sy*10));
+ $("formula").innerHTML="A = Fs cos α <span>Работа постоянной силы</span>";$("formulaLegend").classList.remove("hidden");
+ $("formulaLegend").innerHTML="<b>Обозначения:</b> A — работа, Дж; F — сила, Н; s — перемещение, м; α — угол между силой и перемещением; P — мощность, Вт; t — время, с; Eк — кинетическая энергия; Eп — потенциальная энергия; m — масса, кг; v — скорость, м/с; g — ускорение свободного падения, 9,81 м/с²; h — высота, м.";
+ setResult(fmt(work),"Дж","Работа силы");$("labExplain").textContent="При α = 0° сила направлена по перемещению и работа положительна; при 90° работа равна нулю; при 180° — отрицательна. Мощность показывает, как быстро совершается работа.";
+}
 function calcMomentumLab(){
  const m1=Number($("momentumMass1").value),m2=Number($("momentumMass2").value),u1=Number($("momentumU1").value),u2=Number($("momentumU2").value);
  const total=m1+m2,p0=m1*u1+m2*u2;
@@ -378,6 +394,7 @@ function calcLab(){
 
   if(lab==="dynamics"){calcDynamics();return;}
   if(lab==="momentum"){calcMomentumLab();return;}
+  if(lab==="energy"){calcEnergyLab();return;}
   if(lab==="centrifuge"){
     const rpm=Number($("rpm").value);
     const radiusM=Number($("radius").value)/100;
@@ -436,7 +453,7 @@ function calcLab(){
   }
 }
 function switchLab(next){
-  if(!["centrifuge","motion","flow","dynamics","momentum"].includes(next))return;
+  if(!["centrifuge","motion","flow","dynamics","momentum","energy"].includes(next))return;
   lab=next;
   const bloodLesson=$("centrifugeBloodLesson");
   if(bloodLesson)bloodLesson.classList.toggle("hidden",next!=="centrifuge");
@@ -450,9 +467,10 @@ function switchLab(next){
     motion:["motionControls","motionScene"],
     flow:["flowControls","flowScene"],
     dynamics:["dynamicsControls","dynamicsScene"],
-    momentum:["momentumControls","momentumScene"]
+    momentum:["momentumControls","momentumScene"],
+    energy:["energyControls","energyScene"]
   };
-  ["centrifugeControls","motionControls","flowControls","dynamicsControls","momentumControls","centrifugeScene","motionScene","flowScene","dynamicsScene","momentumScene"].forEach(id=>{
+  ["centrifugeControls","motionControls","flowControls","dynamicsControls","momentumControls","energyControls","centrifugeScene","motionScene","flowScene","dynamicsScene","momentumScene","energyScene"].forEach(id=>{
     $(id).classList.add("hidden");
   });
   states[next].forEach(id=>$(id).classList.remove("hidden"));
@@ -461,8 +479,8 @@ function switchLab(next){
   $("dynamicsGraphCard").style.display=next==="dynamics"?"block":"none";
   $("motionStudyGrid").classList.toggle("hidden",next!=="motion");
   document.querySelector(".motion-graph-footnote").classList.toggle("hidden",next!=="motion");
-  $("controlTitle").textContent=next==="centrifuge"?"Параметры центрифуги":next==="motion"?"Параметры движения":next==="flow"?"Параметры потока":next==="momentum"?"Параметры столкновения":"Параметры динамики";
-  $("labMode").textContent=next==="centrifuge"?"ЭКСПЕРИМЕНТ 01":next==="motion"?"ЭКСПЕРИМЕНТ 02":next==="flow"?"ЭКСПЕРИМЕНТ 03":next==="dynamics"?"ЭКСПЕРИМЕНТ 04":"ЭКСПЕРИМЕНТ 05";
+  $("controlTitle").textContent=next==="centrifuge"?"Параметры центрифуги":next==="motion"?"Параметры движения":next==="flow"?"Параметры потока":next==="momentum"?"Параметры столкновения":next==="energy"?"Параметры работы и энергии":"Параметры динамики";
+  $("labMode").textContent=next==="centrifuge"?"ЭКСПЕРИМЕНТ 01":next==="motion"?"ЭКСПЕРИМЕНТ 02":next==="flow"?"ЭКСПЕРИМЕНТ 03":next==="dynamics"?"ЭКСПЕРИМЕНТ 04":next==="momentum"?"ЭКСПЕРИМЕНТ 05":"ЭКСПЕРИМЕНТ 06";
   $("questionTitle").textContent=next==="centrifuge"
     ?"Как изменится ускорение, если увеличить частоту вращения в 2 раза?"
     :next==="motion"
@@ -479,6 +497,7 @@ function switchLab(next){
     :"Меняй силу тяги и сопротивление. При постоянной массе ускорение прямо пропорционально равнодействующей силе.";
   $("dynamicsExtra").classList.toggle("hidden",next!=="dynamics");
   if(next==="momentum"){$("questionTitle").textContent="Сохраняется ли импульс при столкновении?";$("questionText").textContent="Измени массы и начальные скорости. Сравни суммарный импульс до и после столкновения.";}
+  if(next==="energy"){$("questionTitle").textContent="От чего зависит работа силы и мощность?";$("questionText").textContent="Измени силу, перемещение и угол. Затем сравни кинетическую и потенциальную энергию.";}
   if(next==="dynamics"){$("dynamicsExtra").classList.remove("hidden");setDynStudyMode("force");setDynamicsMode(activeDynamicsMode);$("questionTitle").textContent="Как изменится ускорение, если равнодействующую силу увеличить в 2 раза?";$("questionText").textContent="Меняй силу тяги и сопротивление. При постоянной массе ускорение прямо пропорционально равнодействующей силе."}
   calcLab();
   if(next==="flow"){
@@ -547,6 +566,7 @@ document.querySelectorAll(".lab-tab[data-lab]").forEach(button=>{
   button.addEventListener("click",()=>switchLab(button.dataset.lab));
 });
 ["momentumMass1","momentumMass2","momentumU1","momentumU2"].forEach(id=>$(id).addEventListener("input",calcMomentumLab));
+["energyForce","energyDistance","energyAngle","energyTime","energyMass","energySpeed","energyHeight"].forEach(id=>$(id).addEventListener("input",calcEnergyLab));
 document.querySelectorAll("[data-collision]").forEach(button=>button.addEventListener("click",()=>{collisionType=button.dataset.collision;document.querySelectorAll("[data-collision]").forEach(b=>{const active=b.dataset.collision===collisionType;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});calcMomentumLab();}));
 ["rpm","radius","speed","time","vesselRadius","pressure","dynMass","dynForce","dynFriction"].forEach(id=>{
   $(id).addEventListener("input",calcLab);
