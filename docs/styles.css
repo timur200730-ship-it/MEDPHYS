@@ -846,3 +846,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 /* Keep only the selected screen visible; prevents preceding lab content leaking into lessons */
 section.page:not(.active) { display: none !important; }
 section.page.active { display: block !important; }
+
+/* Topic 3.1 · Electric field: isolated visual styles */
+#page-lesson-electric-field .electric-formula{
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  margin:12px 0;
+  padding:11px 16px;
+  border:1px solid rgba(223,182,107,.28);
+  border-radius:11px;
+  background:rgba(223,182,107,.10);
+  color:var(--gold,#dfb66b);
+  font-size:1.12rem;
+  font-weight:750;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+#page-lesson-electric-field .electric-diagram{
+  display:block;
+  width:100%;
+  height:auto;
+  margin:18px 0;
+  padding:10px;
+  border-radius:14px;
+  background:#142637;
+  color:#eaf1ef;
+}
